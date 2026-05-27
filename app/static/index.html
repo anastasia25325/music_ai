@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MIDI Music Generator</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>Генератор MIDI-композиций</h1>
+    <p id="editStatus" style="display: none;"></p>
+
+    <div class="top-panels">
+      <div class="user-box">
+        <div class="panel-header">
+          <h3>Аккаунт</h3>
+          <span class="status-badge">Онлайн</span>
+        </div>
+
+        <div id="userInfo" class="user-info">
+          Загрузка данных пользователя...
+        </div>
+
+        <div class="user-extra">
+          <div class="mini-stat">
+            <span class="mini-stat-label">Треков в истории</span>
+            <span id="trackCount" class="mini-stat-value">0</span>
+          </div>
+        </div>
+
+        <button id="logoutBtn" type="button">Выйти</button>
+      </div>
+
+      <div class="player-box">
+        <div class="panel-header">
+          <h3>Прослушивание трека</h3>
+          <span id="playerModeBadge" class="status-badge muted">Нет выбора</span>
+        </div>
+
+        <div class="player-current">
+          <div id="playerTrackTitle" class="player-track-title">Трек не выбран</div>
+          <div id="playerTrackMeta" class="player-track-meta">
+            Выберите трек из истории или сгенерируйте новый
+          </div>
+        </div>
+
+        <p id="playerStatus">Аудио ещё не выбрано.</p>
+
+        <audio id="audioPlayer" controls style="width: 100%; display: none;">
+          Ваш браузер не поддерживает аудио.
+        </audio>
+
+        <div class="player-links">
+          <a id="downloadCurrentBtn" href="#" download style="display: none;">Скачать MIDI</a>
+          <a id="downloadCurrentAudioBtn" href="#" download style="display: none;">Скачать WAV</a>
+          <button id="clearPlayerBtn" type="button" style="display: none;">Очистить выбор</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="trackForm">
+      <label>
+        Описание трека
+        <span class="tooltip">?
+          <span class="tooltip-text">
+            Кратко опиши характер трека: настроение, сцену, энергию, образ или инструменты.
+            Пример: мрачный энергичный панк-рок для сцены, резкий и короткий.
+          </span>
+        </span>
+      </label>
+      <textarea
+        id="prompt"
+        required
+        placeholder="Например: энергичный панк-рок для выступления, резкий и короткий"
+      ></textarea>
+
+      <label>
+        Жанр
+        <span class="tooltip">?
+          <span class="tooltip-text">
+            Основной стиль трека. Лучше указывать конкретно: панк-рок, ambient, electronic, dark cinematic.
+          </span>
+        </span>
+      </label>
+      <input
+        type="text"
+        id="genre"
+        value="electronic"
+        required
+        placeholder="Например: punk-rock"
+      />
+
+      <label>
+        Настроение
+        <span class="tooltip">?
+          <span class="tooltip-text">
+            Эмоциональный характер трека. Например: тревожное, бунтарское, романтичное, спокойное, агрессивное.
+          </span>
+        </span>
+      </label>
+      <input
+        type="text"
+        id="mood"
+        value="energetic"
+        required
+        placeholder="Например: rebellious"
+      />
+
+      <label>
+        Темп
+        <span class="tooltip">?
+          <span class="tooltip-text">
+            Скорость трека в BPM. Обычно: 70–95 — медленно, 100–125 — средне, 130–160 — энергично.
+          </span>
+        </span>
+      </label>
+      <input
+        type="number"
+        id="tempo"
+        value="120"
+        min="60"
+        max="200"
+        required
+      />
+
+      <label>
+        Длина в тактах
+        <span class="tooltip">?
+          <span class="tooltip-text">
+            Длина композиции. 8 — очень коротко, 16 — коротко, 32 — полноценнее, 64 — длиннее и разнообразнее.
+          </span>
+        </span>
+      </label>
+      <input
+        type="number"
+        id="duration_bars"
+        value="8"
+        min="4"
+        max="128"
+        required
+      />
+
+      <div class="form-actions">
+        <button id="submitBtn" type="submit">Сгенерировать</button>
+        <button id="cancelEditBtn" type="button" style="display: none;">Отмена редактирования</button>
+      </div>
+    </form>
+
+    <div id="result"></div>
+
+    <h2>История генераций</h2>
+
+    <div class="history-toolbar">
+      <input
+        type="text"
+        id="historySearch"
+        placeholder="Поиск по названию, жанру, настроению или описанию"
+      />
+      <button id="loadHistory" type="button">Обновить историю</button>
+    </div>
+
+    <ul id="history"></ul>
+  </div>
+
+  <script src="/static/script.js?v=4"></script>
+</body>
+</html>

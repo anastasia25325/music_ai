@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Регистрация</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container auth-container">
+    <h1>Регистрация</h1>
+
+    <form id="registerForm" novalidate>
+      <label for="username">
+        Логин
+        <span class="tooltip">i
+          <span class="tooltip-text">От 3 до 50 символов. Лучше использовать латиницу, цифры и знак подчёркивания.</span>
+        </span>
+      </label>
+      <input
+        type="text"
+        id="username"
+        required
+        minlength="3"
+        maxlength="50"
+        placeholder="Например: aklot781"
+      />
+      <small class="hint">От 3 до 50 символов.</small>
+
+      <label for="email">
+        Email
+        <span class="tooltip">i
+          <span class="tooltip-text">Введите действующий email, например example@mail.com.</span>
+        </span>
+      </label>
+      <input
+        type="email"
+        id="email"
+        required
+        placeholder="example@mail.com"
+      />
+      <small class="hint">Введите действующий адрес электронной почты.</small>
+
+      <label for="password">
+        Пароль
+        <span class="tooltip">i
+          <span class="tooltip-text">Пароль должен содержать минимум 6 символов.</span>
+        </span>
+      </label>
+      <input
+        type="password"
+        id="password"
+        required
+        minlength="6"
+        maxlength="100"
+        placeholder="Минимум 6 символов"
+      />
+      <small class="hint">Минимум 6 символов.</small>
+
+      <button type="submit">Зарегистрироваться</button>
+    </form>
+
+    <p id="message"></p>
+    <p>Уже есть аккаунт? <a href="/static/login.html">Войти</a></p>
+  </div>
+
+  <script src="/static/register.js"></script>
+</body>
+</html>

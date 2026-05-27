@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>Вход</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container auth-container">
+    <h1>Вход</h1>
+
+    <form id="loginForm" novalidate>
+      <label for="username">
+        Логин
+        <span class="tooltip">i
+          <span class="tooltip-text">Введите логин, который указывали при регистрации. От 3 до 50 символов.</span>
+        </span>
+      </label>
+      <input
+        type="text"
+        id="username"
+        required
+        minlength="3"
+        maxlength="50"
+        placeholder="Введите логин"
+      />
+      <small class="hint">Используйте логин, созданный при регистрации.</small>
+
+      <label for="password">
+        Пароль
+        <span class="tooltip">i
+          <span class="tooltip-text">Введите пароль от аккаунта. Минимум 6 символов.</span>
+        </span>
+      </label>
+      <input
+        type="password"
+        id="password"
+        required
+        minlength="6"
+        maxlength="100"
+        placeholder="Введите пароль"
+      />
+      <small class="hint">Минимум 6 символов.</small>
+
+      <button type="submit">Войти</button>
+    </form>
+
+    <p id="message"></p>
+    <p>Нет аккаунта? <a href="/static/register.html">Регистрация</a></p>
+  </div>
+
+  <script src="/static/login.js"></script>
+</body>
+</html>

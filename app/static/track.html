@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Структура трека</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="container structure-page">
+    <div class="structure-topbar">
+      <a href="/" class="back-link">Назад</a>
+      <h1>Структура трека</h1>
+    </div>
+
+    <div class="track-info-box">
+      <h2 id="trackTitle">Загрузка...</h2>
+      <div id="trackMainInfo" class="track-meta-grid"></div>
+    </div>
+
+    <div class="structure-section">
+      <h2>Краткое представление структуры</h2>
+      <div id="structureSummary"></div>
+    </div>
+
+    <div class="structure-section">
+      <h2>Базовая структура</h2>
+      <div class="json-actions">
+        <button id="toggleBaseJsonBtn" type="button">Показать base JSON</button>
+        <button id="downloadBaseJsonBtn" type="button">Скачать base JSON</button>
+      </div>
+      <div id="baseJsonWrapper" class="json-wrapper" style="display: none;">
+        <pre id="baseStructureBox" class="json-box"></pre>
+      </div>
+    </div>
+
+    <div class="structure-section">
+      <h2>Аранжированная структура</h2>
+      <div class="json-actions">
+        <button id="toggleArrangedJsonBtn" type="button">Показать arranged JSON</button>
+        <button id="downloadArrangedJsonBtn" type="button">Скачать arranged JSON</button>
+      </div>
+      <div id="arrangedJsonWrapper" class="json-wrapper" style="display: none;">
+        <pre id="arrangedStructureBox" class="json-box"></pre>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/track.js"></script>
+</body>
+</html>
